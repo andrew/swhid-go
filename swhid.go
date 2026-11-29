@@ -142,7 +142,8 @@ func newIdentifier(objectType ObjectType, objectHash string, qualifiers map[stri
 	}, nil
 }
 
-// Parse parses a SWHID string into an Identifier.
+// Parse parses a SWHID string into an Identifier. Qualifiers that do not
+// apply to the identifier are dropped, so String may differ from the input.
 func Parse(swhidString string) (*Identifier, error) {
 	if swhidString == "" {
 		return nil, ErrEmptySWHID
@@ -185,6 +186,20 @@ func Parse(swhidString string) (*Identifier, error) {
 			return nil, fmt.Errorf("%w %s: %v", ErrInvalidQualifier, key, err)
 		}
 		qualifiers[key] = value
+	}
+
+	if _, ok := qualifiers[qualifierOrigin]; !ok {
+		delete(qualifiers, qualifierVisit)
+	}
+	if objectType != ObjectTypeContent && objectType != ObjectTypeDirectory {
+		delete(qualifiers, qualifierPath)
+	}
+	if _, ok := qualifiers[qualifierPath]; !ok {
+		delete(qualifiers, qualifierAnchor)
+	}
+	if objectType != ObjectTypeContent {
+		delete(qualifiers, qualifierLines)
+		delete(qualifiers, qualifierBytes)
 	}
 
 	return newIdentifier(objectType, objectHash, qualifiers, false)
@@ -345,6 +360,14 @@ func validateQualifiers(objectType ObjectType, qualifiers map[string]string, cop
 	_, hasLines := validated[qualifierLines]
 	_, hasBytes := validated[qualifierBytes]
 	_, hasPath := validated[qualifierPath]
+	if _, hasVisit := validated[qualifierVisit]; hasVisit {
+		if _, hasOrigin := validated[qualifierOrigin]; !hasOrigin {
+			return nil, fmt.Errorf("%w: visit requires origin", ErrInvalidQualifier)
+		}
+	}
+	if _, hasAnchor := validated[qualifierAnchor]; hasAnchor && !hasPath {
+		return nil, fmt.Errorf("%w: anchor requires path", ErrInvalidQualifier)
+	}
 	if hasLines && hasBytes {
 		return nil, fmt.Errorf("%w: lines and bytes cannot be combined", ErrInvalidQualifier)
 	}
