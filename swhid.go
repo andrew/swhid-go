@@ -142,7 +142,8 @@ func newIdentifier(objectType ObjectType, objectHash string, qualifiers map[stri
 	}, nil
 }
 
-// Parse parses a SWHID string into an Identifier.
+// Parse parses a SWHID string into an Identifier. Qualifiers that do not
+// apply to the identifier are dropped, so String may differ from the input.
 func Parse(swhidString string) (*Identifier, error) {
 	if swhidString == "" {
 		return nil, ErrEmptySWHID

@@ -60,7 +60,7 @@ func main() {
 
 `FromContentReader` hashes a stream with a known byte length. It is the better choice for large files. `FromDirectoryPath` walks a filesystem tree. `FromRevision`, `FromRelease`, and `FromSnapshot` read Git repositories through go-git.
 
-Qualifiers are decoded in memory and emitted in canonical order. Construction validates the rules for `origin`, `visit`, `anchor`, `path`, `lines`, and `bytes`.
+Qualifiers are decoded in memory and emitted in canonical order. Construction validates the rules for `origin`, `visit`, `anchor`, `path`, `lines`, and `bytes`. Parsing drops qualifiers that do not apply to the identifier, such as `visit` without `origin` or `lines` on a directory.
 
 ```go
 qualified, err := contentID.WithQualifiers(map[string]string{
