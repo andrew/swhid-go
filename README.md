@@ -9,8 +9,8 @@ The package handles content, directories, revisions, releases, snapshots, and qu
 The module requires Go 1.26 or later.
 
 ```bash
-go get github.com/andrew/swhid-go
-go install github.com/andrew/swhid-go/cmd/swhid@latest
+go get github.com/git-pkgs/swhid-go@main
+go install github.com/git-pkgs/swhid-go/cmd/swhid@main
 ```
 
 ## Go API
@@ -25,8 +25,8 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/andrew/swhid-go"
-	"github.com/andrew/swhid-go/objects"
+	"github.com/git-pkgs/swhid-go"
+	"github.com/git-pkgs/swhid-go/objects"
 )
 
 func main() {

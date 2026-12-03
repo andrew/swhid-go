@@ -11,7 +11,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/andrew/swhid-go"
+	"github.com/git-pkgs/swhid-go"
 )
 
 const (
