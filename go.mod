@@ -1,4 +1,4 @@
-module github.com/andrew/swhid-go
+module github.com/git-pkgs/swhid-go
 
 go 1.26.0
 

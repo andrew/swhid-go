@@ -3,7 +3,7 @@ package swhid
 import (
 	"io"
 
-	"github.com/andrew/swhid-go/objects"
+	"github.com/git-pkgs/swhid-go/objects"
 )
 
 // FromContent computes the SWHID for file content.
